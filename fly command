@@ -1,0 +1,44 @@
+-- Custom Cmdr Admin Command: Fly
+-- Place this in ReplicatedStorage.Cmdr.Commands or ReplicatedStorage.Cmdr.BuiltinCommands
+
+return {
+    Name = "fly";
+    Aliases = {};
+    Description = "Enables flight for the specified player";
+    Group = "Admin";
+    Args = {
+        {
+            Type = "player";
+            Name = "player";
+            Description = "The player to give flight to";
+        },
+        {
+            Type = "number";
+            Name = "speed";
+            Description = "Flight speed (default: 50)";
+            Optional = true;
+            Default = 50;
+        },
+    };
+    Run = function(context, player, speed)
+        local character = player.Character
+        if not character or not character:FindFirstChild("HumanoidRootPart") then
+            return "Player's character not found"
+        end
+
+        local hrp = character.HumanoidRootPart
+        
+        -- Remove any existing BodyVelocity
+        local oldBv = hrp:FindFirstChild("FlyVelocity")
+        if oldBv then oldBv:Destroy() end
+
+        -- Create BodyVelocity for flight
+        local bv = Instance.new("BodyVelocity")
+        bv.Name = "FlyVelocity"
+        bv.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+        bv.Velocity = Vector3.new(0, speed, 0)
+        bv.Parent = hrp
+
+        return ("Gave %s flight at speed %d"):format(player.Name, speed)
+    end
+}

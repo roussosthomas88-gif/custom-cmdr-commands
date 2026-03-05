@@ -1,0 +1,23 @@
+-- Custom Cmdr Admin Command: Heal
+return {
+    Name = "heal";
+    Aliases = {};
+    Description = "Restores a player's health";
+    Group = "Admin";
+    Args = {
+        {
+            Type = "player";
+            Name = "player";
+            Description = "The player to heal";
+        },
+    };
+    Run = function(context, player)
+        local character = player.Character
+        if not character or not character:FindFirstChild("Humanoid") then
+            return "Player's character not found"
+        end
+
+        character.Humanoid.Health = character.Humanoid.MaxHealth
+        return ("Healed %s"):format(player.Name)
+    end
+}
